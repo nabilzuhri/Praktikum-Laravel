@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,18 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
-            $table->id();
-            $table->string('name_product');
-            $table->integer('stock');
-            $table->decimal('price', 12, 2);
-            $table->text('description');
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('products')) {
+            Schema::create('products', function (Blueprint $table) {
+                $table->id('id_product');
+                $table->string('name_product', 150);
+                $table->integer('stock_product');
+                $table->integer('price_product');
+                $table->text('desc_product');
+                $table->unsignedBigInteger('id_category')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('products');
+        // Tabel tidak dihapus agar data tetap aman.
     }
 };
