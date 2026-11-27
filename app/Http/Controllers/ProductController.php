@@ -17,7 +17,7 @@ class ProductController extends Controller
             'status_toko' => 'Belum Pasti'
         ];
 
-        $data_product = Product::orderBy('id', 'desc')->paginate(10);
+        $data_product = Product::orderBy('id_product', 'desc')->paginate(10);
 
         return view('pages.product.show', [
             'data_toko' => $data_toko,
