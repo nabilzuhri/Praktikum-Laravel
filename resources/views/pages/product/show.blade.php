@@ -66,17 +66,17 @@
                         <td>{{ $item->desc_product }}</td>
 
                         <td>
-                            <a href="{{ route('product.show', $item->id) }}"
+                            <a href="{{ route('product.show', $item->id_product) }}"
                                class="btn btn-info btn-sm">
                                 Detail
                             </a>
 
-                            <a href="{{ route('product.edit', $item->id) }}"
+                            <a href="{{ route('product.edit', $item->id_product) }}"
                                class="btn btn-warning btn-sm">
                                 Edit
                             </a>
 
-                            <form action="{{ route('product.destroy', $item->id) }}"
+                            <form action="{{ route('product.destroy', $item->id_product) }}"
                                   method="POST"
                                   class="d-inline"
                                   onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
